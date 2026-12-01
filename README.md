@@ -35,4 +35,9 @@
 <img src="./trophies.svg" width="860" alt="Trophy case: achievements earned from public GitHub activity, with progress toward locked ones" />
 </details>
 
+<br>
+
+<!-- isometric skyline: the year of days stood up as bars, refreshed daily (python scripts/render_isoskyline_svg.py) -->
+<img src="./contrib-isoskyline.svg" width="860" alt="A year of contributions as an isometric city: every day a bar as tall as its count, with current streak, longest streak and busiest day" />
+
 </div>
