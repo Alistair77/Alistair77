@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, system-ui, sans-serif" role="img" aria-label="Contribution skyline: 343 contributions in the last year">
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="520" viewBox="0 0 860 520" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, system-ui, sans-serif" role="img" aria-label="Contribution skyline: 348 contributions in the last year">
 <defs><filter id="card" x="-5%" y="-5%" width="110%" height="115%"><feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".14"/></filter><filter id="ground" x="-10%" y="-30%" width="120%" height="180%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>
 <linearGradient id="l0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4d5d8"/><stop offset="1" stop-color="#a9abad"/></linearGradient>
 <linearGradient id="f0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#929395"/><stop offset="1" stop-color="#757677"/></linearGradient>
@@ -14,7 +14,7 @@
 <style>.b{animation:rise .7s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>
 <rect x="10" y="10" width="840" height="500" rx="28" fill="#fff" stroke="#000" stroke-opacity=".05" filter="url(#card)"/>
 <text x="34" y="56" font-size="22" font-weight="600" letter-spacing="-.48" fill="#1d1d1f">Contributions</text>
-<text x="34" y="76" font-size="13" fill="#6e6e73"><tspan font-weight="600" fill="#1d1d1f">343</tspan> contributions in the last year</text>
+<text x="34" y="76" font-size="13" fill="#6e6e73"><tspan font-weight="600" fill="#1d1d1f">348</tspan> contributions in the last year</text>
 <rect x="646" y="34" width="180" height="30" rx="15" fill="#f2f2f4"/>
 <rect x="723" y="37" width="100" height="24" rx="12" fill="#fff" stroke="#000" stroke-opacity=".08"/>
 <path transform="translate(660,42.5) scale(0.05078125)" fill="#6e6e73" d="M120 56v48a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h48a16 16 0 0 1 16 16m80-16h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m-96 96H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m96 0h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16"/>
@@ -83,6 +83,9 @@
 </g>
 <g class="b" style="animation-delay:1.48s"><title>No contributions on Tue, Nov 3</title><polygon points="740.2,226.9 737.5,220.1 737.5,220.8 740.2,227.6" fill="url(#l0)"/><polygon points="751.3,225.2 740.2,226.9 740.2,227.6 751.3,225.9" fill="url(#f0)"/><polygon points="737.5,220.1 748.5,218.4 751.3,225.2 740.2,226.9" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
+<g class="b" style="animation-delay:1.58s"><title>5 contributions on Wed, Dec 2</title><polygon points="798.9,217.5 796.1,210.7 796.1,220.8 798.9,227.6" fill="url(#l3)"/><polygon points="809.9,215.8 798.9,217.5 798.9,227.6 809.9,225.9" fill="url(#f3)"/><polygon points="796.1,210.7 807.2,209.0 809.9,215.8 798.9,217.5" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
+<polyline points="798.9,217.5 796.1,210.7 807.2,209.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
+</g>
 <g class="b" style="animation-delay:1.26s"><title>No contributions on Sun, Aug 30</title><polygon points="609.0,229.0 606.3,222.2 606.3,222.9 609.0,229.7" fill="url(#l0)"/><polygon points="620.1,227.3 609.0,229.0 609.0,229.7 620.1,228.0" fill="url(#f0)"/><polygon points="606.3,222.2 617.3,220.5 620.1,227.3 609.0,229.0" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
 <g class="b" style="animation-delay:1.35s"><title>No contributions on Mon, Sep 28</title><polygon points="667.7,229.0 665.0,222.2 665.0,222.9 667.7,229.7" fill="url(#l0)"/><polygon points="678.8,227.3 667.7,229.0 667.7,229.7 678.8,228.0" fill="url(#f0)"/><polygon points="665.0,222.2 676.0,220.5 678.8,227.3 667.7,229.0" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
@@ -103,18 +106,18 @@
 <g class="b" style="animation-delay:1.53s"><title>12 contributions on Wed, Nov 18</title><polygon points="771.3,212.2 768.5,205.4 768.5,225.0 771.3,231.9" fill="url(#l4)"/><polygon points="782.3,210.5 771.3,212.2 771.3,231.9 782.3,230.2" fill="url(#f4)"/><polygon points="768.5,205.4 779.6,203.7 782.3,210.5 771.3,212.2" fill="#298a4c" stroke="#298a4c" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="771.3,212.2 768.5,205.4 779.6,203.7" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
-<g class="b" style="animation-delay:1.21s"><title>8 contributions on Sun, Aug 16</title><polygon points="581.4,219.7 578.7,212.9 578.7,227.1 581.4,233.9" fill="url(#l3)"/><polygon points="592.5,218.0 581.4,219.7 581.4,233.9 592.5,232.2" fill="url(#f3)"/><polygon points="578.7,212.9 589.7,211.2 592.5,218.0 581.4,219.7" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
+<g class="b" style="animation-delay:1.21s"><title>8 contributions on Sun, Aug 16</title><polygon points="581.4,219.7 578.7,212.9 578.7,227.1 581.4,233.9" fill="url(#l4)"/><polygon points="592.5,218.0 581.4,219.7 581.4,233.9 592.5,232.2" fill="url(#f4)"/><polygon points="578.7,212.9 589.7,211.2 592.5,218.0 581.4,219.7" fill="#298a4c" stroke="#298a4c" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="581.4,219.7 578.7,212.9 589.7,211.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
 <g class="b" style="animation-delay:1.31s"><title>3 contributions on Mon, Sep 14</title><polygon points="640.1,226.5 637.4,219.7 637.4,227.1 640.1,233.9" fill="url(#l2)"/><polygon points="651.2,224.8 640.1,226.5 640.1,233.9 651.2,232.2" fill="url(#f2)"/><polygon points="637.4,219.7 648.4,218.0 651.2,224.8 640.1,226.5" fill="#7bd395" stroke="#7bd395" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="640.1,226.5 637.4,219.7 648.4,218.0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
-<g class="b" style="animation-delay:1.40s"><title>8 contributions on Tue, Oct 13</title><polygon points="698.8,219.7 696.0,212.9 696.0,227.1 698.8,233.9" fill="url(#l3)"/><polygon points="709.8,218.0 698.8,219.7 698.8,233.9 709.8,232.3" fill="url(#f3)"/><polygon points="696.0,212.9 707.1,211.2 709.8,218.0 698.8,219.7" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
+<g class="b" style="animation-delay:1.40s"><title>8 contributions on Tue, Oct 13</title><polygon points="698.8,219.7 696.0,212.9 696.0,227.1 698.8,233.9" fill="url(#l4)"/><polygon points="709.8,218.0 698.8,219.7 698.8,233.9 709.8,232.3" fill="url(#f4)"/><polygon points="696.0,212.9 707.1,211.2 709.8,218.0 698.8,219.7" fill="#298a4c" stroke="#298a4c" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="698.8,219.7 696.0,212.9 707.1,211.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
 <g class="b" style="animation-delay:1.50s"><title>No contributions on Wed, Nov 11</title><polygon points="757.5,233.3 754.7,226.5 754.7,227.2 757.5,234.0" fill="url(#l0)"/><polygon points="768.5,231.6 757.5,233.3 757.5,234.0 768.5,232.3" fill="url(#f0)"/><polygon points="754.7,226.5 765.8,224.8 768.5,231.6 757.5,233.3" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
-<g class="b" style="animation-delay:1.18s"><title>8 contributions on Sun, Aug 9</title><polygon points="567.6,221.8 564.9,215.0 564.9,229.2 567.6,236.0" fill="url(#l3)"/><polygon points="578.7,220.1 567.6,221.8 567.6,236.0 578.7,234.3" fill="url(#f3)"/><polygon points="564.9,215.0 575.9,213.3 578.7,220.1 567.6,221.8" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
+<g class="b" style="animation-delay:1.18s"><title>8 contributions on Sun, Aug 9</title><polygon points="567.6,221.8 564.9,215.0 564.9,229.2 567.6,236.0" fill="url(#l4)"/><polygon points="578.7,220.1 567.6,221.8 567.6,236.0 578.7,234.3" fill="url(#f4)"/><polygon points="564.9,215.0 575.9,213.3 578.7,220.1 567.6,221.8" fill="#298a4c" stroke="#298a4c" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="567.6,221.8 564.9,215.0 575.9,213.3" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
 <g class="b" style="animation-delay:1.28s"><title>No contributions on Mon, Sep 7</title><polygon points="626.3,235.4 623.5,228.6 623.5,229.2 626.3,236.0" fill="url(#l0)"/><polygon points="637.3,233.7 626.3,235.4 626.3,236.0 637.3,234.3" fill="url(#f0)"/><polygon points="623.5,228.6 634.6,226.9 637.3,233.7 626.3,235.4" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
@@ -350,7 +353,7 @@
 <g class="b" style="animation-delay:1.28s"><title>5 contributions on Fri, Sep 11</title><polygon points="640.1,259.9 637.3,253.1 637.3,263.3 640.1,270.1" fill="url(#l3)"/><polygon points="651.1,258.2 640.1,259.9 640.1,270.1 651.1,268.4" fill="url(#f3)"/><polygon points="637.3,253.1 648.4,251.4 651.1,258.2 640.1,259.9" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="640.1,259.9 637.3,253.1 648.4,251.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
-<g class="b" style="animation-delay:1.38s"><title>8 contributions on Sat, Oct 10</title><polygon points="698.8,255.9 696.0,249.0 696.0,263.3 698.8,270.1" fill="url(#l3)"/><polygon points="709.8,254.2 698.8,255.9 698.8,270.1 709.8,268.4" fill="url(#f3)"/><polygon points="696.0,249.0 707.0,247.4 709.8,254.2 698.8,255.9" fill="#40b967" stroke="#40b967" stroke-width="1.2" stroke-linejoin="round"/>
+<g class="b" style="animation-delay:1.38s"><title>8 contributions on Sat, Oct 10</title><polygon points="698.8,255.9 696.0,249.0 696.0,263.3 698.8,270.1" fill="url(#l4)"/><polygon points="709.8,254.2 698.8,255.9 698.8,270.1 709.8,268.4" fill="url(#f4)"/><polygon points="696.0,249.0 707.0,247.4 709.8,254.2 698.8,255.9" fill="#298a4c" stroke="#298a4c" stroke-width="1.2" stroke-linejoin="round"/>
 <polyline points="698.8,255.9 696.0,249.0 707.0,247.4" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>
 </g>
 <g class="b" style="animation-delay:0.77s"><title>No contributions on Sun, Apr 12</title><polygon points="332.9,271.4 330.1,264.6 330.1,265.3 332.9,272.1" fill="url(#l0)"/><polygon points="343.9,269.7 332.9,271.4 332.9,272.1 343.9,270.4" fill="url(#f0)"/><polygon points="330.1,264.6 341.2,262.9 343.9,269.7 332.9,271.4" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
@@ -834,7 +837,7 @@
 <rect x="34" y="442" width="190" height="32" rx="16" fill="#f5f5f7"/>
 <circle cx="52" cy="458" r="10" fill="#fff"/>
 <path transform="translate(46.5,452.5) scale(0.04296875)" fill="#ff9f0a" d="M173.79 51.48a221.3 221.3 0 0 0-41.67-34.34a8 8 0 0 0-8.24 0a221.3 221.3 0 0 0-41.67 34.34C54.59 80.48 40 112.47 40 144a88 88 0 0 0 176 0c0-31.53-14.59-63.52-42.21-92.52M96 184c0-27.67 22.53-47.28 32-54.3c9.48 7 32 26.63 32 54.3a32 32 0 0 1-64 0"/>
-<text x="70" y="462.5" font-size="12.5"><tspan fill="#6e6e73">Current streak</tspan><tspan dx="6" font-weight="600" fill="#1d1d1f">1 days</tspan></text>
+<text x="70" y="462.5" font-size="12.5"><tspan fill="#6e6e73">Current streak</tspan><tspan dx="6" font-weight="600" fill="#1d1d1f">2 days</tspan></text>
 <rect x="232.25" y="442" width="190" height="32" rx="16" fill="#f5f5f7"/>
 <circle cx="250.25" cy="458" r="10" fill="#fff"/>
 <path transform="translate(244.75,452.5) scale(0.04296875)" fill="#ffcc00" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm184-24a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/>
