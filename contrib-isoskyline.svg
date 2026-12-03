@@ -127,6 +127,8 @@
 </g>
 <g class="b" style="animation-delay:1.48s"><title>No contributions on Wed, Nov 4</title><polygon points="743.7,235.4 740.9,228.6 740.9,229.3 743.7,236.1" fill="url(#l0)"/><polygon points="754.7,233.7 743.7,235.4 743.7,236.1 754.7,234.4" fill="url(#f0)"/><polygon points="740.9,228.6 752.0,226.9 754.7,233.7 743.7,235.4" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
+<g class="b" style="animation-delay:1.58s"><title>No contributions on Thu, Dec 3</title><polygon points="802.3,235.4 799.6,228.6 799.6,229.3 802.3,236.1" fill="url(#l0)"/><polygon points="813.4,233.7 802.3,235.4 802.3,236.1 813.4,234.4" fill="url(#f0)"/><polygon points="799.6,228.6 810.6,226.9 813.4,233.7 802.3,235.4" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
+</g>
 <g class="b" style="animation-delay:1.16s"><title>No contributions on Sun, Aug 2</title><polygon points="553.8,237.5 551.1,230.7 551.1,231.3 553.8,238.1" fill="url(#l0)"/><polygon points="564.9,235.8 553.8,237.5 553.8,238.1 564.9,236.4" fill="url(#f0)"/><polygon points="551.1,230.7 562.1,229.0 564.9,235.8 553.8,237.5" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
 </g>
 <g class="b" style="animation-delay:1.26s"><title>No contributions on Mon, Aug 31</title><polygon points="612.5,237.5 609.7,230.7 609.7,231.4 612.5,238.2" fill="url(#l0)"/><polygon points="623.5,235.8 612.5,237.5 612.5,238.2 623.5,236.5" fill="url(#f0)"/><polygon points="609.7,230.7 620.8,229.0 623.5,235.8 612.5,237.5" fill="#edeef1" stroke="#edeef1" stroke-width="1.2" stroke-linejoin="round"/>
@@ -837,7 +839,7 @@
 <rect x="34" y="442" width="190" height="32" rx="16" fill="#f5f5f7"/>
 <circle cx="52" cy="458" r="10" fill="#fff"/>
 <path transform="translate(46.5,452.5) scale(0.04296875)" fill="#ff9f0a" d="M173.79 51.48a221.3 221.3 0 0 0-41.67-34.34a8 8 0 0 0-8.24 0a221.3 221.3 0 0 0-41.67 34.34C54.59 80.48 40 112.47 40 144a88 88 0 0 0 176 0c0-31.53-14.59-63.52-42.21-92.52M96 184c0-27.67 22.53-47.28 32-54.3c9.48 7 32 26.63 32 54.3a32 32 0 0 1-64 0"/>
-<text x="70" y="462.5" font-size="12.5"><tspan fill="#6e6e73">Current streak</tspan><tspan dx="6" font-weight="600" fill="#1d1d1f">2 days</tspan></text>
+<text x="70" y="462.5" font-size="12.5"><tspan fill="#6e6e73">Current streak</tspan><tspan dx="6" font-weight="600" fill="#1d1d1f">0 days</tspan></text>
 <rect x="232.25" y="442" width="190" height="32" rx="16" fill="#f5f5f7"/>
 <circle cx="250.25" cy="458" r="10" fill="#fff"/>
 <path transform="translate(244.75,452.5) scale(0.04296875)" fill="#ffcc00" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm184-24a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/>

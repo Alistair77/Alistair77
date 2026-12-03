@@ -3,24 +3,24 @@
   "departures": [
     {
       "repo": "pro-portfolio",
+      "sha": "b7fc792db37442ffba1b2104c2f6adfeba4592bd",
+      "message": "Make the page pets about 40% bigger",
+      "date": "2026-12-02T10:58:02Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/b7fc792db37442ffba1b2104c2f6adfeba4592bd"
+    },
+    {
+      "repo": "pro-portfolio",
+      "sha": "9a43f231b5ca9f41544ab0c5fa43ebb06931191d",
+      "message": "Add a choice of 3D page pets in the hero",
+      "date": "2026-12-02T10:38:15Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/9a43f231b5ca9f41544ab0c5fa43ebb06931191d"
+    },
+    {
+      "repo": "pro-portfolio",
       "sha": "28fc1bcb3d813f59bd638d5f159162ae8881c837",
       "message": "feat: hero GitHub and LinkedIn links, AI Engineer label",
       "date": "2026-12-01T21:49:20Z",
       "url": "https://github.com/Alistair77/pro-portfolio/commit/28fc1bcb3d813f59bd638d5f159162ae8881c837"
-    },
-    {
-      "repo": "pro-portfolio",
-      "sha": "af2efcac508d6caaa1ece916856de063ae44e6f8",
-      "message": "fix: shorter quote pause and seamless seam into the glasses section",
-      "date": "2026-12-01T21:40:16Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/af2efcac508d6caaa1ece916856de063ae44e6f8"
-    },
-    {
-      "repo": "pro-portfolio",
-      "sha": "8afd937871d5da95512e19c81ac5178314e6e6fe",
-      "message": "feat: opening loader with the name",
-      "date": "2026-12-01T21:35:45Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/8afd937871d5da95512e19c81ac5178314e6e6fe"
     },
     {
       "repo": "template-one",
