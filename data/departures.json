@@ -3,24 +3,24 @@
   "departures": [
     {
       "repo": "pro-portfolio",
+      "sha": "9959d36ce936e84fae4ec3a650a27d679dac8c22",
+      "message": "fix: keep the hero View CV label on one line",
+      "date": "2026-12-04T15:00:48Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/9959d36ce936e84fae4ec3a650a27d679dac8c22"
+    },
+    {
+      "repo": "pro-portfolio",
+      "sha": "03a8365325de03f4bde4277e35db09ed350c1a49",
+      "message": "feat: in-page CV viewer from the hero and contact",
+      "date": "2026-12-04T15:00:11Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/03a8365325de03f4bde4277e35db09ed350c1a49"
+    },
+    {
+      "repo": "pro-portfolio",
       "sha": "b7fc792db37442ffba1b2104c2f6adfeba4592bd",
       "message": "Make the page pets about 40% bigger",
       "date": "2026-12-02T10:58:02Z",
       "url": "https://github.com/Alistair77/pro-portfolio/commit/b7fc792db37442ffba1b2104c2f6adfeba4592bd"
-    },
-    {
-      "repo": "pro-portfolio",
-      "sha": "9a43f231b5ca9f41544ab0c5fa43ebb06931191d",
-      "message": "Add a choice of 3D page pets in the hero",
-      "date": "2026-12-02T10:38:15Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/9a43f231b5ca9f41544ab0c5fa43ebb06931191d"
-    },
-    {
-      "repo": "pro-portfolio",
-      "sha": "28fc1bcb3d813f59bd638d5f159162ae8881c837",
-      "message": "feat: hero GitHub and LinkedIn links, AI Engineer label",
-      "date": "2026-12-01T21:49:20Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/28fc1bcb3d813f59bd638d5f159162ae8881c837"
     },
     {
       "repo": "template-one",
