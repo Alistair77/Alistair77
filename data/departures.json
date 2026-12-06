@@ -3,24 +3,24 @@
   "departures": [
     {
       "repo": "pro-portfolio",
-      "sha": "9959d36ce936e84fae4ec3a650a27d679dac8c22",
-      "message": "fix: keep the hero View CV label on one line",
-      "date": "2026-12-04T15:00:48Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/9959d36ce936e84fae4ec3a650a27d679dac8c22"
+      "sha": "551522e3a064d80b441bba37cd2ac729ff5597e6",
+      "message": "feat: a slower transform between pets",
+      "date": "2026-12-06T14:37:04Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/551522e3a064d80b441bba37cd2ac729ff5597e6"
     },
     {
       "repo": "pro-portfolio",
-      "sha": "03a8365325de03f4bde4277e35db09ed350c1a49",
-      "message": "feat: in-page CV viewer from the hero and contact",
-      "date": "2026-12-04T15:00:11Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/03a8365325de03f4bde4277e35db09ed350c1a49"
+      "sha": "c6f2414927bcebca893e3c07e6d225b473772caa",
+      "message": "feat: picking a pet transforms the one on screen into it; no pet ever covers the picker",
+      "date": "2026-12-06T06:50:00Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/c6f2414927bcebca893e3c07e6d225b473772caa"
     },
     {
       "repo": "pro-portfolio",
-      "sha": "b7fc792db37442ffba1b2104c2f6adfeba4592bd",
-      "message": "Make the page pets about 40% bigger",
-      "date": "2026-12-02T10:58:02Z",
-      "url": "https://github.com/Alistair77/pro-portfolio/commit/b7fc792db37442ffba1b2104c2f6adfeba4592bd"
+      "sha": "662176541f2be8f2227dcba1d4f1007626965f01",
+      "message": "feat: a light pulses through the loader name; bigger loader and profile icons on phones",
+      "date": "2026-12-06T01:23:57Z",
+      "url": "https://github.com/Alistair77/pro-portfolio/commit/662176541f2be8f2227dcba1d4f1007626965f01"
     },
     {
       "repo": "template-one",
