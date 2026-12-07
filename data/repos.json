@@ -2,23 +2,23 @@
   "username": "Alistair77",
   "repos": [
     {
+      "name": "Alistair77",
+      "description": "Profile README",
+      "language": "Python",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-06T15:41:06Z",
+      "html_url": "https://github.com/Alistair77/Alistair77",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
       "name": "pro-portfolio",
       "description": null,
       "language": "JavaScript",
       "stargazers_count": 0,
       "pushed_at": "2026-12-06T15:15:09Z",
       "html_url": "https://github.com/Alistair77/pro-portfolio",
-      "fork": false,
-      "archived": false,
-      "private": false
-    },
-    {
-      "name": "Alistair77",
-      "description": "Profile README",
-      "language": "Python",
-      "stargazers_count": 1,
-      "pushed_at": "2026-12-05T15:39:32Z",
-      "html_url": "https://github.com/Alistair77/Alistair77",
       "fork": false,
       "archived": false,
       "private": false
