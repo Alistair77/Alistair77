@@ -4,7 +4,9 @@ The "shirt-rip reveal": two hands grab a buttoned dress shirt and pull it open,
 the buttons pop off, a comic RIIIP! bursts out, and a glowing personal crest
 (an original shield with a circuit-style "A") lights up on the suit underneath,
 while the hero card -- name, title, powers -- slams in beside it. It holds,
-then the shirt buttons itself back up and the whole thing loops.
+then everything settles and holds on the revealed hero (only the crest's glow
+keeps breathing), the same play-once-and-hold rhythm as the other panels. The
+hero card drops in with their drop-and-settle motion and uses their type.
 
 Static artwork, so it is NOT re-rendered by the daily workflow; run it by hand
 after editing the EDIT THIS block. Pure SMIL so it animates inside <img> on
@@ -49,24 +51,56 @@ SUIT, SUIT2 = "#0f2a4a", "#091a30"
 T_TUG, T_TUG_PEAK, T_TUG_BACK = 0.9, 1.15, 1.4
 T_RIP, T_OPEN = 1.75, 2.25
 T_HOLD_END, T_CLOSED = 7.9, 8.6
+# play once: every timeline is cut here and frozen on the revealed frame
+# (the close/loop keyframes above T_END are kept so a looping version is one edit away)
+T_END = T_OPEN + 1.5
+# the other panels' drop-and-settle: cubic-bezier(.3,.7,.3,1) over .45s, overshoot 2px
+SETTLE = ".3 .7 .3 1"
 
 
 def kt(*secs):
     return ";".join(f"{s / D:.4f}" for s in secs)
 
 
+def once(values, times):
+    """Cut a D-long looping timeline at T_END and rescale it to play once.
+    T_END must fall in a hold (equal values either side), so nothing jumps."""
+    vs = values.split(";")
+    ts = [float(t) * D for t in times.split(";")]
+    keep = [(v, t) for v, t in zip(vs, ts) if t < T_END]
+    nxt = next(v for v, t in zip(vs, ts) if t >= T_END)
+    assert nxt == keep[-1][0], f"T_END cuts a moving segment: {keep[-1][0]!r} -> {nxt!r}"
+    keep.append((nxt, T_END))
+    return ";".join(v for v, _ in keep), ";".join(f"{t / T_END:.4f}" for _, t in keep)
+
+
 def anim(attr, values, times, extra=""):
     if STATIC:
         return ""
+    values, times = once(values, times)
     return (f'<animate attributeName="{attr}" values="{values}" keyTimes="{times}" '
-            f'dur="{D}s" repeatCount="indefinite" {extra}/>')
+            f'dur="{T_END}s" fill="freeze" {extra}/>')
 
 
 def anim_t(kind, values, times, extra=""):
     if STATIC:
         return ""
+    values, times = once(values, times)
     return (f'<animateTransform attributeName="transform" type="{kind}" values="{values}" '
-            f'keyTimes="{times}" dur="{D}s" repeatCount="indefinite" {extra}/>')
+            f'keyTimes="{times}" dur="{T_END}s" fill="freeze" {extra}/>')
+
+
+def drop_in(a):
+    """fade in and drop from above at time a, overshoot and settle, then hold (the panels' 'drop')."""
+    if STATIC:
+        return ""
+    t = lambda *xs: ";".join(f"{x / T_END:.4f}" for x in xs)
+    lin = "0 0 1 1"
+    return (f'<animate attributeName="opacity" values="0;0;1;1" keyTimes="{t(0, a, a + .25, T_END)}" '
+            f'dur="{T_END}s" fill="freeze"/>'
+            f'<animateTransform attributeName="transform" type="translate" '
+            f'values="0 -70;0 -70;0 2;0 -2;0 0;0 0" keyTimes="{t(0, a, a + .25, a + .34, a + .45, T_END)}" '
+            f'calcMode="spline" keySplines="{lin};{SETTLE};{SETTLE};{SETTLE};{lin}" dur="{T_END}s" fill="freeze"/>')
 
 
 def lerp(a, b, t):
@@ -229,10 +263,10 @@ def build():
             continue
         vals, times = morph(half_path, right)
         p.append(f'<path d="{half_path(CLOSED, right)}" fill="url(#{grad})" stroke="{SHIRT_EDGE}" stroke-width="1.2">'
-                 f'<animate attributeName="d" values="{vals}" keyTimes="{times}" dur="{D}s" repeatCount="indefinite"/></path>')
+                 + anim("d", vals, times) + '</path>')
         vals, times = morph(collar_path, right)
         p.append(f'<path d="{collar_path(CLOSED, right)}" fill="{SHIRT}" stroke="{SHIRT_EDGE}" stroke-width="1.2">'
-                 f'<animate attributeName="d" values="{vals}" keyTimes="{times}" dur="{D}s" repeatCount="indefinite"/></path>')
+                 + anim("d", vals, times) + '</path>')
     # placket line + pocket on the closed shirt (fades as it opens)
     p.append(f'<g opacity="{0 if STATIC else 1}">' + anim("opacity", "1;1;0;0;1;1", open_on)
              + f'<line x1="{CX + 3}" y1="96" x2="{CX + 6}" y2="340" stroke="{SHIRT_EDGE}" stroke-width="1"/>'
@@ -282,27 +316,25 @@ def build():
     p.append(f'<g transform="translate(478,92) rotate(-10)">'
              f'<g opacity="{0}">'
              + anim("opacity", "0;0;1;1;0;0", burst_t)
-             + anim_t("scale", "0.2;0.2;1.15;1;0.9;0.2", burst_t)
+             + anim_t("scale", "0.2;0.2;1.15;1;0.9;0.9", burst_t)
              + f'<polygon points="{" ".join(star)}" fill="{GOLD}" stroke="#0b111b" stroke-width="2.5"/>'
-             f'<text x="0" y="7" text-anchor="middle" font-family="Impact, \'Arial Black\', sans-serif" '
-             f'font-size="22" font-weight="900" fill="#da3633" stroke="#0b111b" stroke-width="1" '
-             f'letter-spacing="1">RIIIP!</text></g></g>')
+             f'<text x="0" y="7" text-anchor="middle" font-size="17" '
+             f'font-weight="800" fill="#0b111b" letter-spacing="2">RIIIP!</text></g></g>')
 
     # ---- hero card, slams in on the right once the shirt is open ----
     tx = 520
     lines = [
-        (f'<text x="{tx}" y="138" fill="{INK}" font-family="Impact, \'Arial Black\', sans-serif" '
-         f'font-size="50" letter-spacing="3">{HERO_NAME}</text>', 0.0),
+        (f'<text x="{tx}" y="136" fill="{INK}" font-size="40" font-weight="800" letter-spacing="5">{HERO_NAME}</text>', 0.0),
         (f'<rect x="{tx}" y="150" width="292" height="3" fill="url(#crestEdge)"/>', 0.15),
-        (f'<text x="{tx}" y="182" fill="{NEON}" font-size="20" font-weight="700" letter-spacing="4">{HERO_TITLE}</text>', 0.25),
-        (f'<text x="{tx}" y="206" fill="{MUTED}" font-size="13">{HERO_SUB}</text>', 0.35),
+        (f'<text x="{tx}" y="180" fill="{NEON}" font-size="15" font-weight="800" letter-spacing="3">{HERO_TITLE}</text>', 0.25),
+        (f'<text x="{tx}" y="204" fill="{MUTED}" font-size="12">{HERO_SUB}</text>', 0.35),
     ]
     px = tx
     chips = []
     for pw in POWERS:
-        wdt = len(pw) * 8 + 18
-        chips.append(f'<rect x="{px}" y="234" width="{wdt}" height="22" rx="11" fill="#0d2b1c" stroke="{NEON}" stroke-opacity=".6"/>'
-                     f'<text x="{px + wdt / 2}" y="249" fill="#b8ffcf" font-size="12" text-anchor="middle">{pw}</text>')
+        wdt = len(pw) * 6.6 + 20
+        chips.append(f'<rect x="{px:.1f}" y="234" width="{wdt:.1f}" height="22" rx="11" fill="#161b22" stroke="{NEON}" stroke-opacity=".45"/>'
+                     f'<text x="{px + wdt / 2:.1f}" y="249" fill="#7ee787" font-size="11" font-weight="700" text-anchor="middle">{pw}</text>')
         px += wdt + 8
     lines.append((f'<text x="{tx}" y="228" fill="{GOLD}" font-size="10.5" letter-spacing="2">POWERS</text>'
                   + "".join(chips), 0.5))
@@ -311,10 +343,7 @@ def build():
         if STATIC:
             p.append(inner)
             continue
-        p.append(f'<g opacity="0">{inner}'
-                 + anim("opacity", "0;0;1;1;0;0", kt(0, a, a + 0.3, T_HOLD_END - 0.2, T_HOLD_END + 0.2, D))
-                 + anim_t("translate", "40 0;40 0;0 0;0 0;0 0", kt(0, a, a + 0.3, T_HOLD_END, D))
-                 + "</g>")
+        p.append(f'<g opacity="0">{inner}' + drop_in(a) + "</g>")
     # idle tagline while the shirt is still buttoned
     if not STATIC:
         p.append(f'<g opacity="1"><text x="{tx}" y="182" fill="{MUTED}" font-size="14">just a regular dev&#8230;</text>'
