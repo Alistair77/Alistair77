@@ -79,7 +79,7 @@ def main():
     for i, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
         p.append(f'<circle cx="{(20 + i * 16) * s:.1f}" cy="{tb / 2:.1f}" r="{5 * s:.1f}" fill="{c}"/>')
     p.append(f'<text x="{left_w / 2 + 24:.1f}" y="{tb / 2 + 4 * s:.1f}" fill="{MUTED}" font-size="{12 * s:.1f}" '
-             f'text-anchor="middle">~/whoami</text>')
+             f'text-anchor="middle">Alistair77@github: ~$ whoami</text>')
     p.append(f'<rect x=".5" y=".5" width="{left_w - 1:.1f}" height="{hh - 1:.1f}" rx="12" fill="none" stroke="{FRAME}"/>')
     # ---- right window: the agent card, scaled to the same height ----
     p.append(f'<svg x="{left_w + GAP:.1f}" y="0" width="{right_w:.1f}" height="{hh:.1f}" '

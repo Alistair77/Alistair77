@@ -381,7 +381,7 @@ def render(data, static=False):
     for i, c in enumerate([RED, "#ffbd2e", "#27c93f"]):
         p.append(f'<circle cx="{PAD + i * 16}" cy="{TITLEBAR_H / 2}" r="5" fill="{c}"/>')
     p.append(f'<text x="{W / 2}" y="{TITLEBAR_H / 2 + 4}" fill="{MUTED}" font-size="12" text-anchor="middle">'
-             f'{USER}@github: ~/contributions --skyline</text>')
+             f'{USER}@github: ~$ contributions --skyline</text>')
 
     # ---- buildings ----
     t = START

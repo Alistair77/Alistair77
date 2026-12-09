@@ -5,11 +5,11 @@
 
 <br><br>
 
-[![GitHub](https://img.shields.io/badge/GitHub-Alistair77-0d1117?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Alistair77)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-alistair77-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/alistair77/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-alistair77.github.io-4F46E5?style=for-the-badge&logo=githubpages&logoColor=white)](https://alistair77.github.io/professional-portfolio-website/)
-[![Instagram](https://img.shields.io/badge/Instagram-@r.alistair7-E4405F?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/r.alistair7)
-[![YouTube](https://img.shields.io/badge/YouTube-@ar7studio359-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/@ar7studio359)
+[![GitHub](https://img.shields.io/badge/GitHub-Alistair77-161b22?style=for-the-badge&labelColor=0d1117&logo=github&logoColor=e6edf3)](https://github.com/Alistair77)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-alistair77-161b22?style=for-the-badge&labelColor=0d1117&logo=linkedin&logoColor=0A66C2)](https://www.linkedin.com/in/alistair77/)
+[![Portfolio](https://img.shields.io/badge/Portfolio-alistair77.github.io-161b22?style=for-the-badge&labelColor=0d1117&logo=githubpages&logoColor=22d3ee)](https://alistair77.github.io/professional-portfolio-website/)
+[![Instagram](https://img.shields.io/badge/Instagram-@r.alistair7-161b22?style=for-the-badge&labelColor=0d1117&logo=instagram&logoColor=E4405F)](https://instagram.com/r.alistair7)
+[![YouTube](https://img.shields.io/badge/YouTube-@ar7studio359-161b22?style=for-the-badge&labelColor=0d1117&logo=youtube&logoColor=FF0000)](https://www.youtube.com/@ar7studio359)
 
 <br><br>
 
@@ -23,16 +23,16 @@
 
 <br><br>
 
+<!-- contribution city: the same year, every day a bar as tall as its count (python scripts/render_isoskyline_svg.py) -->
+<img src="./contrib-isoskyline.svg" width="860" alt="A year of contributions as an isometric city: every day a bar as tall as its count, with current streak, longest streak and busiest day" />
+
+<br><br>
+
 <!-- trophy case: click to open; the summary count is rewritten daily by scripts/render_trophies_svg.py -->
 <details>
 <summary><!-- trophies:summary --><b>🏆 Trophy case</b> · 6 of 10 unlocked · click to open<!-- /trophies:summary --></summary>
 <br>
 <img src="./trophies.svg" width="860" alt="Trophy case: achievements earned from public GitHub activity, with progress toward locked ones" />
 </details>
-
-<br>
-
-<!-- isometric skyline: the year of days stood up as bars, refreshed daily (python scripts/render_isoskyline_svg.py) -->
-<img src="./contrib-isoskyline.svg" width="860" alt="A year of contributions as an isometric city: every day a bar as tall as its count, with current streak, longest streak and busiest day" />
 
 </div>

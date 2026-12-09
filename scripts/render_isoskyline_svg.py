@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-Render data/contributions.json as an ISOMETRIC CONTRIBUTION SKYLINE card:
-the familiar year-of-days grid, tilted back and turned, every day standing up as
-a bar as tall as its count. On load the bars drop in as a wave from the oldest
-week to today. Light card, streak chips and a Less/More legend underneath.
+Render data/contributions.json as CONTRIBUTION CITY: the familiar year-of-days
+grid, tilted back and turned, every day standing up as a bar as tall as its
+count. Drawn in the same terminal-panel style as the other profile cards, and
+the bars drop in week by week with the skyline panel's drop-and-settle motion.
 
 SVG port of the ContributionSkyline React component (camera, lighting,
 quartile colour levels and streak maths match it). A README <img> can't run JS,
@@ -21,14 +21,20 @@ HERE = os.path.dirname(__file__)
 IN_PATH = os.path.join(HERE, "..", "data", "contributions.json")
 OUT_PATH = os.path.join(HERE, "..", "contrib-isoskyline.svg")
 
-W, H = 860, 520
-M = 10                      # margin around the card, room for its shadow
-PAD = 24
-PALETTE = ["#ebedf0", "#b7e4c4", "#6fcf8c", "#2fb35a", "#16803c"]
+USER = os.environ.get("GH_PROFILE_USER", "Alistair77")
+
+# the shared terminal-panel look of every card on the profile
+W, PAD, TITLEBAR_H = 860, 22, 30
+PLOT_Y, PLOT_H = 78, 276
+H = PLOT_Y + PLOT_H + 10 + 24 + 34
+INK, MUTED, FRAME = "#e6edf3", "#7d8590", "#1f6feb"
+GREEN, GOLD = "#39d353", "#f2cc60"
+PALETTE = ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]   # GitHub's dark ramp
+MONO = 0.6                  # monospace glyph width / font size
 MON = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 WD = "Sun Mon Tue Wed Thu Fri Sat".split()
 WEEKS = 53
-FONT = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', Inter, system-ui, sans-serif"
+FONT = "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
 ICON = {
     "grid": "M120 56v48a16 16 0 0 1-16 16H56a16 16 0 0 1-16-16V56a16 16 0 0 1 16-16h48a16 16 0 0 1 16 16m80-16h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16V56a16 16 0 0 0-16-16m-96 96H56a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16m96 0h-48a16 16 0 0 0-16 16v48a16 16 0 0 0 16 16h48a16 16 0 0 0 16-16v-48a16 16 0 0 0-16-16",
     "city": "M239.73 208H224V96a16 16 0 0 0-16-16h-44a4 4 0 0 0-4 4v124h-16V32.41a16.43 16.43 0 0 0-6.16-13a16 16 0 0 0-18.72-.69L39.12 72A16 16 0 0 0 32 85.34V208H16.27A8.18 8.18 0 0 0 8 215.47a8 8 0 0 0 8 8.53h224a8 8 0 0 0 8-8.53a8.18 8.18 0 0 0-8.27-7.47M76 184a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.270a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.28v-15.45a8.19 8.19 0 0 1 7.47-8.27a8 8 0 0 1 8.53 8Zm40 56a8 8 0 0 1-8.53 8a8.18 8.18 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Zm0-56a8 8 0 0 1-8.53 8a8.19 8.19 0 0 1-7.47-8.26v-15.47a8.19 8.19 0 0 1 7.47-8.26a8 8 0 0 1 8.53 8Z",
@@ -42,11 +48,6 @@ def shade(hex_, k):
     n = int(hex_[1:], 16)
     f = lambda c: max(0, min(255, round(c + (255 - c) * (k - 1) if k >= 1 else c * k)))
     return "#%02x%02x%02x" % (f(n >> 16 & 255), f(n >> 8 & 255), f(n & 255))
-
-
-def text_w(s, size, bold=False):
-    # ponytail: rough average glyph width; measure real fonts if a pill ever clips
-    return len(s) * size * (0.58 if bold else 0.53)
 
 
 def build_cells(days):
@@ -95,14 +96,14 @@ def render(data, static=False):
     depth = lambda x, y: (x - gx) * sa + (y - gy) * ca
 
     # plot box, fitted so the ground and the tallest possible tower fit with labels
-    bx, by, bw, bh = M + PAD, M + PAD + 62, W - 2 * (M + PAD), 330
+    bx, by, bw, bh = PAD, PLOT_Y, W - 2 * PAD, PLOT_H
     pts = [proj(x, y, z) for x in (0, WEEKS) for y in (0, 7) for z in (0, 4.9)]
     x0, x1 = min(p[0] for p in pts), max(p[0] for p in pts)
     y0, y1 = min(p[1] for p in pts), max(p[1] for p in pts)
-    padL, padB = 32, 22
-    S = min((bw - padL - 4) / (x1 - x0), (bh - padB - 6) / (y1 - y0))
-    ox = bx + padL + (bw - padL - 4 - (x1 - x0) * S) / 2 - x0 * S
-    oy = by + 4 + (bh - padB - 6 - (y1 - y0) * S) / 2 - y0 * S
+    padL, padB, padT = 30, 20, 16
+    S = min((bw - padL) / (x1 - x0), (bh - padB - padT) / (y1 - y0))
+    ox = bx + padL + (bw - padL - (x1 - x0) * S) / 2 - x0 * S
+    oy = by + padT + (bh - padB - padT - (y1 - y0) * S) / 2 - y0 * S
 
     def scr(x, y, z):
         u, v = proj(x, y, z)
@@ -112,47 +113,49 @@ def render(data, static=False):
     out = []
     o = out.append
 
-    o(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
-      f'font-family="{FONT}" role="img" aria-label="Contribution skyline: {total} contributions in the last year">')
-    o('<defs>'
-      '<filter id="card" x="-5%" y="-5%" width="110%" height="115%">'
-      '<feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#000" flood-opacity=".14"/></filter>'
-      '<filter id="ground" x="-10%" y="-30%" width="120%" height="180%">'
-      '<feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity=".18"/></filter>')
+    o(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" font-family="{FONT}">')
+    o(f'<title>Contribution city: {total} contributions in the last year, every day a bar as tall as its count</title>')
+    o('<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">'
+      '<stop offset="0" stop-color="#111722"/><stop offset="1" stop-color="#0a0e14"/></linearGradient>')
     # two visible faces per level, lit from the upper left, darker toward the ground
     for lvl, col in enumerate(PALETTE):
-        for name, k in (("l", .9), ("f", .62)):
+        for name, k in (("l", .78), ("f", .55)):
             o(f'<linearGradient id="{name}{lvl}" x1="0" y1="0" x2="0" y2="1">'
-              f'<stop offset="0" stop-color="{shade(col, k)}"/><stop offset="1" stop-color="{shade(col, k * .8)}"/></linearGradient>')
+              f'<stop offset="0" stop-color="{shade(col, k)}"/><stop offset="1" stop-color="{shade(col, k * .7)}"/></linearGradient>')
     o('</defs>')
     if not static:
-        o('<style>.b{animation:rise .7s cubic-bezier(.22,1,.36,1) both}'
-          '@keyframes rise{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}'
-          '@media (prefers-reduced-motion:reduce){.b{animation:none}}</style>')
+        # same motion language as the skyline panel: floors drop and settle, the label pops last
+        o('<style>'
+          '.b{opacity:0;animation:drop .45s cubic-bezier(.3,.7,.3,1) both}'
+          '.p{opacity:0;transform-box:fill-box;transform-origin:center bottom;animation:pop .4s ease-out both}'
+          '@keyframes drop{0%{opacity:0;transform:translateY(-70px)}55%{opacity:1;transform:translateY(2px)}'
+          '75%{transform:translateY(-2px)}100%{opacity:1;transform:none}}'
+          '@keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.15)}100%{opacity:1;transform:scale(1)}}'
+          '@media (prefers-reduced-motion:reduce){.b,.p{animation:none;opacity:1}}</style>')
 
-    # card
-    o(f'<rect x="{M}" y="{M}" width="{W - 2 * M}" height="{H - 2 * M}" rx="28" fill="#fff" '
-      f'stroke="#000" stroke-opacity=".05" filter="url(#card)"/>')
+    # terminal frame, identical to the other panels
+    o(f'<rect width="{W}" height="{H}" rx="12" fill="url(#bg)"/>'
+      f'<rect width="{W}" height="{TITLEBAR_H}" rx="12" fill="#0b111b"/>'
+      f'<rect y="{TITLEBAR_H - 12}" width="{W}" height="12" fill="#0b111b"/>'
+      f'<line x1="0" y1="{TITLEBAR_H}" x2="{W}" y2="{TITLEBAR_H}" stroke="{FRAME}" stroke-opacity=".35"/>')
+    for i, c in enumerate(["#ff5f56", "#ffbd2e", "#27c93f"]):
+        o(f'<circle cx="{22 + i * 16}" cy="{TITLEBAR_H / 2}" r="5" fill="{c}"/>')
+    o(f'<text x="{W / 2}" y="{TITLEBAR_H / 2 + 4}" fill="{MUTED}" font-size="12" text-anchor="middle">'
+      f'{USER}@github: ~$ contributions --3d</text>')
 
-    # header: title, total, and the Grid / Skyline pill (static, showing Skyline)
-    tx, ty = M + PAD, M + PAD
-    o(f'<text x="{tx}" y="{ty + 22}" font-size="22" font-weight="600" letter-spacing="-.48" fill="#1d1d1f">Contributions</text>')
-    o(f'<text x="{tx}" y="{ty + 42}" font-size="13" fill="#6e6e73"><tspan font-weight="600" fill="#1d1d1f">{total:,}</tspan> contributions in the last year</text>')
-    pw, ph = 180, 30
-    px, py = W - M - PAD - pw, ty
-    o(f'<rect x="{px}" y="{py}" width="{pw}" height="{ph}" rx="15" fill="#f2f2f4"/>')
-    o(f'<rect x="{px + 77}" y="{py + 3}" width="{pw - 80}" height="{ph - 6}" rx="12" fill="#fff" stroke="#000" stroke-opacity=".08"/>')
-    for ix, (lab, ic, col) in enumerate((("Grid", "grid", "#6e6e73"), ("Skyline", "city", "#1d1d1f"))):
-        cx = px + 14 + ix * 86
-        o(f'<path transform="translate({cx},{py + 8.5}) scale({13 / 256})" fill="{col}" d="{ICON[ic]}"/>')
-        o(f'<text x="{cx + 19}" y="{py + 19.5}" font-size="13" font-weight="500" fill="{col}">{lab}</text>')
+    # header, laid out like the trophy case's
+    o(f'<path transform="translate({PAD + 2},51) scale({16 / 256})" fill="{GREEN}" d="{ICON["city"]}"/>')
+    o(f'<text x="{PAD + 28}" y="65" fill="{GREEN}" font-size="15" font-weight="800" letter-spacing="3">CONTRIBUTION CITY</text>')
+    o(f'<text x="{W - PAD}" y="64" fill="{INK}" font-size="12" font-weight="700" text-anchor="end">{total:,} '
+      f'<tspan fill="{MUTED}" font-weight="400">contributions &#183; last 12 months</tspan></text>')
 
-    # ground shadow
+    # the ground plate
     o(f'<polygon points="{poly([scr(-.4, -.4, 0), scr(WEEKS + .4, -.4, 0), scr(WEEKS + .4, 7.4, 0), scr(-.4, 7.4, 0)])}" '
-      f'fill="#f2f3f5" opacity=".55" filter="url(#ground)"/>')
+      f'fill="#0d1117" stroke="#30363d"/>')
 
     # bars, painted far to near; only the left and front faces face this camera
     gap = .2
+    best_top = None
     for i in sorted(range(len(cells)), key=lambda i: depth(cells[i]["w"] + .5, cells[i]["d"] + .5)):
         c = cells[i]
         hgt = .3 + c["v"] / mx * 4.6 if c["v"] > 0 else .06
@@ -161,17 +164,27 @@ def render(data, static=False):
         top = [scr(xa, ya, hgt), scr(xb, ya, hgt), scr(xb, yb, hgt), scr(xa, yb, hgt)]
         left = [scr(xa, yb, hgt), scr(xa, ya, hgt), scr(xa, ya, 0), scr(xa, yb, 0)]
         front = [scr(xb, yb, hgt), scr(xa, yb, hgt), scr(xa, yb, 0), scr(xb, yb, 0)]
-        delay = "" if static else f' style="animation-delay:{.3 + c["w"] / WEEKS * 1.3:.2f}s"'
-        col = shade(PALETTE[c["lvl"]], 1.08)
+        if c is best:
+            best_top = top
+        delay = "" if static else f' style="animation-delay:{.35 + c["w"] * .05:.2f}s"'
+        col = shade(PALETTE[c["lvl"]], 1.1)
         dt = c["date"]
         o(f'<g class="b"{delay}><title>{c["v"] or "No"} contribution{"" if c["v"] == 1 else "s"} on '
           f'{WD[(dt.weekday() + 1) % 7]}, {MON[dt.month - 1]} {dt.day}</title>'
           f'<polygon points="{poly(left)}" fill="url(#l{c["lvl"]})"/>'
           f'<polygon points="{poly(front)}" fill="url(#f{c["lvl"]})"/>'
-          f'<polygon points="{poly(top)}" fill="{col}" stroke="{col}" stroke-width="1.2" stroke-linejoin="round"/>')
+          f'<polygon points="{poly(top)}" fill="{col}" stroke="{col}" stroke-width="1" stroke-linejoin="round"/>')
         if c["v"] > 0:
-            o(f'<polyline points="{poly([top[3], top[0], top[1]])}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width=".8"/>')
+            o(f'<polyline points="{poly([top[3], top[0], top[1]])}" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>')
         o('</g>')
+
+    # the busiest day gets a gold count above its roof, as the skyline's tallest building does
+    if best_top and best["v"] > 0:
+        x = sum(p[0] for p in best_top) / 4
+        y = min(p[1] for p in best_top) - 6
+        delay = "" if static else f' style="animation-delay:{.35 + WEEKS * .05 + .3:.2f}s"'
+        o(f'<g class="p"{delay}><line x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y - 9:.1f}" stroke="{GOLD}" stroke-width="1.2"/>'
+          f'<text x="{x:.1f}" y="{y - 13:.1f}" fill="{GOLD}" font-size="10.5" font-weight="700" text-anchor="middle">{best["v"]}</text></g>')
 
     # month labels along the ground's near edge, weekday labels on its left edge
     months = []
@@ -184,32 +197,34 @@ def render(data, static=False):
         if w > WEEKS - 2:
             continue
         x, y = scr(w + .1, 8.0, 0)
-        o(f'<text x="{x:.1f}" y="{y + 4:.1f}" font-size="11" fill="#86868b" opacity=".75">{MON[m - 1]}</text>')
+        o(f'<text x="{x:.1f}" y="{y + 4:.1f}" font-size="10.5" fill="{MUTED}">{MON[m - 1]}</text>')
     for d in (1, 3, 5):
         x, y = scr(-.35, d + .5, 0)
-        o(f'<text x="{x - 2:.1f}" y="{y + 4:.1f}" font-size="11" fill="#86868b" opacity=".4" text-anchor="end">{WD[d]}</text>')
+        o(f'<text x="{x - 2:.1f}" y="{y + 4:.1f}" font-size="10" fill="{MUTED}" opacity=".6" text-anchor="end">{WD[d]}</text>')
 
-    # streak chips + legend
-    cy = by + bh + 16
-    chips = [("flame", "#ff9f0a", "Current streak", f"{current} days"),
-             ("trophy", "#ffcc00", "Longest streak", f"{longest} days"),
-             ("star", "#30d158", "Busiest day", f"{best['v']} on {MON[best['date'].month - 1]} {best['date'].day}")]
-    x = M + PAD
-    for ic, icol, lab, val in chips:
-        w = 36 + text_w(lab, 12.5) + 6 + text_w(val, 12.5, True) + 12
-        o(f'<rect x="{x}" y="{cy}" width="{w:.0f}" height="32" rx="16" fill="#f5f5f7"/>')
-        o(f'<circle cx="{x + 18}" cy="{cy + 16}" r="10" fill="#fff"/>')
-        o(f'<path transform="translate({x + 12.5},{cy + 10.5}) scale({11 / 256})" fill="{icol}" d="{ICON[ic]}"/>')
-        o(f'<text x="{x + 36}" y="{cy + 20.5}" font-size="12.5"><tspan fill="#6e6e73">{lab}</tspan>'
-          f'<tspan dx="6" font-weight="600" fill="#1d1d1f">{val}</tspan></text>')
+    # streak tags (the agent card's tag style) + legend (the skyline footer's)
+    ty = PLOT_Y + PLOT_H + 10
+    tags = [("flame", "#ffa657", "current streak", f"{current}d"),
+            ("trophy", GOLD, "longest streak", f"{longest}d"),
+            ("star", "#7ee787", "busiest day", f"{best['v']} on {MON[best['date'].month - 1]} {best['date'].day}")]
+    x = PAD
+    for ic, col, lab, val in tags:
+        w = 30 + MONO * 11 * (len(lab) + 1 + len(val)) + 12
+        o(f'<rect x="{x:.1f}" y="{ty}" width="{w:.1f}" height="24" rx="12" fill="#161b22" stroke="{col}" stroke-opacity=".45"/>')
+        o(f'<path transform="translate({x + 10:.1f},{ty + 6.5}) scale({11 / 256})" fill="{col}" d="{ICON[ic]}"/>')
+        o(f'<text x="{x + 28:.1f}" y="{ty + 16}" font-size="11"><tspan fill="{MUTED}">{lab}</tspan> '
+          f'<tspan fill="{col}" font-weight="700">{val}</tspan></text>')
         x += w + 8
-    lx = W - M - PAD
-    o(f'<text x="{lx}" y="{cy + 20}" font-size="11.5" fill="#86868b" text-anchor="end">More</text>')
-    lx -= 36 + 5 * 17
-    o(f'<text x="{lx - 6}" y="{cy + 20}" font-size="11.5" fill="#86868b" text-anchor="end">Less</text>')
+    lx = W - PAD - MONO * 10 * 4
+    o(f'<text x="{W - PAD}" y="{ty + 16}" font-size="10" fill="{MUTED}" text-anchor="end">more</text>')
+    lx -= 6 + 5 * 14
     for k, col in enumerate(PALETTE):
-        o(f'<rect x="{lx + k * 17}" y="{cy + 10.5}" width="11" height="11" rx="3" fill="{col}"/>')
+        o(f'<rect x="{lx + k * 14:.1f}" y="{ty + 7}" width="10" height="10" rx="2" fill="{col}" stroke="#30363d" stroke-width=".6"/>')
+    o(f'<text x="{lx - 6:.1f}" y="{ty + 16}" font-size="10" fill="{MUTED}" text-anchor="end">less</text>')
 
+    o(f'<text x="{W / 2}" y="{H - 16}" fill="{MUTED}" font-size="9.5" text-anchor="middle">'
+      f'every day a bar as tall as its count &#183; oldest week on the left &#183; refreshed daily</text>')
+    o(f'<rect x=".5" y=".5" width="{W - 1}" height="{H - 1}" rx="12" fill="none" stroke="{FRAME}" stroke-opacity=".55"/>')
     o('</svg>')
     return "\n".join(out)
 
