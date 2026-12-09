@@ -82,6 +82,8 @@
 </g>
 <g class="b" style="animation-delay:2.75s"><title>No contributions on Tue, Nov 10</title><polygon points="753.0,189.0 750.1,181.9 750.1,182.6 753.0,189.7" fill="url(#l0)"/><polygon points="764.5,187.2 753.0,189.0 753.0,189.7 764.5,187.9" fill="url(#f0)"/><polygon points="750.1,181.9 761.6,180.1 764.5,187.2 753.0,189.0" fill="#2d3238" stroke="#2d3238" stroke-width="1" stroke-linejoin="round"/>
 </g>
+<g class="b" style="animation-delay:2.95s"><title>No contributions on Wed, Dec 9</title><polygon points="814.0,189.0 811.1,181.9 811.1,182.6 814.0,189.7" fill="url(#l0)"/><polygon points="825.5,187.2 814.0,189.0 814.0,189.7 825.5,187.9" fill="url(#f0)"/><polygon points="811.1,181.9 822.6,180.1 825.5,187.2 814.0,189.0" fill="#2d3238" stroke="#2d3238" stroke-width="1" stroke-linejoin="round"/>
+</g>
 <g class="b" style="animation-delay:2.30s"><title>1 contribution on Sun, Sep 6</title><polygon points="616.6,186.9 613.7,179.8 613.7,184.7 616.6,191.8" fill="url(#l1)"/><polygon points="628.1,185.1 616.6,186.9 616.6,191.8 628.1,190.1" fill="url(#f1)"/><polygon points="613.7,179.8 625.2,178.1 628.1,185.1 616.6,186.9" fill="#26573e" stroke="#26573e" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="616.6,186.9 613.7,179.8 625.2,178.1" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
 </g>
