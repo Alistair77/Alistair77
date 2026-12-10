@@ -2,23 +2,23 @@
   "username": "Alistair77",
   "repos": [
     {
+      "name": "Alistair77",
+      "description": "Profile README",
+      "language": "Python",
+      "stargazers_count": 1,
+      "pushed_at": "2026-12-09T21:03:13Z",
+      "html_url": "https://github.com/Alistair77/Alistair77",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
       "name": "pro-portfolio",
       "description": null,
       "language": "JavaScript",
       "stargazers_count": 0,
       "pushed_at": "2026-12-09T00:44:13Z",
       "html_url": "https://github.com/Alistair77/pro-portfolio",
-      "fork": false,
-      "archived": false,
-      "private": false
-    },
-    {
-      "name": "Alistair77",
-      "description": "Profile README",
-      "language": "Python",
-      "stargazers_count": 1,
-      "pushed_at": "2026-12-09T00:18:14Z",
-      "html_url": "https://github.com/Alistair77/Alistair77",
       "fork": false,
       "archived": false,
       "private": false
@@ -126,7 +126,7 @@
       "name": "Jericho-Agentic-Space-Station",
       "description": "3D space-station view of my Claude Code skills and the task each one is running",
       "language": "HTML",
-      "stargazers_count": 1,
+      "stargazers_count": 2,
       "pushed_at": "2026-09-18T12:36:39Z",
       "html_url": "https://github.com/Alistair77/Jericho-Agentic-Space-Station",
       "fork": false,
