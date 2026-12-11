@@ -2,11 +2,22 @@
   "username": "Alistair77",
   "repos": [
     {
+      "name": "mic-preview",
+      "description": "MIC India visual preview",
+      "language": "CSS",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-11T07:50:26Z",
+      "html_url": "https://github.com/Alistair77/mic-preview",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
       "name": "Alistair77",
       "description": "Profile README",
       "language": "Python",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-09T21:03:13Z",
+      "pushed_at": "2026-12-10T22:47:47Z",
       "html_url": "https://github.com/Alistair77/Alistair77",
       "fork": false,
       "archived": false,
@@ -93,7 +104,7 @@
       "name": "zetsu-voice-agent",
       "description": "A voice-first assistant that runs entirely on your own machine. Wake word, barge-in with real echo cancellation, memory that survives restarts, twenty tools, and a neural voice \u2014 no API keys, nothing uploaded. ~500ms from you stopping to it speaking, on an 8GB M1.",
       "language": "Python",
-      "stargazers_count": 2,
+      "stargazers_count": 3,
       "pushed_at": "2026-10-13T08:04:25Z",
       "html_url": "https://github.com/Alistair77/zetsu-voice-agent",
       "fork": false,
