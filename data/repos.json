@@ -2,11 +2,22 @@
   "username": "Alistair77",
   "repos": [
     {
+      "name": "hidden-half",
+      "description": "Homepage and privacy policy of The Hidden Half",
+      "language": "HTML",
+      "stargazers_count": 0,
+      "pushed_at": "2026-12-30T01:26:46Z",
+      "html_url": "https://github.com/Alistair77/hidden-half",
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    {
       "name": "Alistair77",
       "description": "Profile README",
       "language": "Python",
       "stargazers_count": 1,
-      "pushed_at": "2026-12-28T16:42:26Z",
+      "pushed_at": "2026-12-29T15:02:34Z",
       "html_url": "https://github.com/Alistair77/Alistair77",
       "fork": false,
       "archived": false,
