@@ -122,6 +122,8 @@
 <g class="b" style="animation-delay:2.75s"><title>5 contributions on Wed, Dec 2</title><polygon points="756.6,187.9 753.7,180.9 753.7,191.4 756.6,198.5" fill="url(#l3)"/><polygon points="768.0,186.2 756.6,187.9 756.6,198.5 768.0,196.7" fill="url(#f3)"/><polygon points="753.7,180.9 765.2,179.1 768.0,186.2 756.6,187.9" fill="#3caf54" stroke="#3caf54" stroke-width="1" stroke-linejoin="round"/>
 <polyline points="756.6,187.9 753.7,180.9 765.2,179.1" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width=".8"/>
 </g>
+<g class="b" style="animation-delay:2.95s"><title>No contributions on Thu, Dec 31</title><polygon points="817.6,197.8 814.7,190.8 814.7,191.5 817.6,198.5" fill="url(#l0)"/><polygon points="829.0,196.1 817.6,197.8 817.6,198.5 829.0,196.8" fill="url(#f0)"/><polygon points="814.7,190.8 826.2,189.0 829.0,196.1 817.6,197.8" fill="#2d3238" stroke="#2d3238" stroke-width="1" stroke-linejoin="round"/>
+</g>
 <g class="b" style="animation-delay:2.10s"><title>No contributions on Sun, Aug 30</title><polygon points="559.2,199.9 556.3,192.9 556.3,193.6 559.2,200.6" fill="url(#l0)"/><polygon points="570.7,198.2 559.2,199.9 559.2,200.6 570.7,198.9" fill="url(#f0)"/><polygon points="556.3,192.9 567.8,191.1 570.7,198.2 559.2,199.9" fill="#2d3238" stroke="#2d3238" stroke-width="1" stroke-linejoin="round"/>
 </g>
 <g class="b" style="animation-delay:2.30s"><title>No contributions on Mon, Sep 28</title><polygon points="620.2,200.0 617.3,192.9 617.3,193.6 620.2,200.7" fill="url(#l0)"/><polygon points="631.7,198.2 620.2,200.0 620.2,200.7 631.7,198.9" fill="url(#f0)"/><polygon points="617.3,192.9 628.8,191.1 631.7,198.2 620.2,200.0" fill="#2d3238" stroke="#2d3238" stroke-width="1" stroke-linejoin="round"/>
@@ -844,7 +846,7 @@
 <text x="64.7" y="323.4" font-size="10" fill="#7d8590" opacity=".6" text-anchor="end">Fri</text>
 <rect x="22.0" y="364" width="154.2" height="24" rx="12" fill="#161b22" stroke="#ffa657" stroke-opacity=".45"/>
 <path transform="translate(32.0,370.5) scale(0.04296875)" fill="#ffa657" d="M173.79 51.48a221.3 221.3 0 0 0-41.67-34.34a8 8 0 0 0-8.24 0a221.3 221.3 0 0 0-41.67 34.34C54.59 80.48 40 112.47 40 144a88 88 0 0 0 176 0c0-31.53-14.59-63.52-42.21-92.52M96 184c0-27.67 22.53-47.28 32-54.3c9.48 7 32 26.63 32 54.3a32 32 0 0 1-64 0"/>
-<text x="50.0" y="380" font-size="11"><tspan fill="#7d8590">current streak</tspan> <tspan fill="#ffa657" font-weight="700">1d</tspan></text>
+<text x="50.0" y="380" font-size="11"><tspan fill="#7d8590">current streak</tspan> <tspan fill="#ffa657" font-weight="700">0d</tspan></text>
 <rect x="184.2" y="364" width="154.2" height="24" rx="12" fill="#161b22" stroke="#f2cc60" stroke-opacity=".45"/>
 <path transform="translate(194.2,370.5) scale(0.04296875)" fill="#f2cc60" d="M232 64h-24V48a8 8 0 0 0-8-8H56a8 8 0 0 0-8 8v16H24A16 16 0 0 0 8 80v16a40 40 0 0 0 40 40h3.65A80.13 80.13 0 0 0 120 191.61V216H96a8 8 0 0 0 0 16h64a8 8 0 0 0 0-16h-24v-24.42c31.94-3.23 58.44-25.64 68.08-55.58H208a40 40 0 0 0 40-40V80a16 16 0 0 0-16-16M48 120a24 24 0 0 1-24-24V80h24v32q0 4 .39 8Zm184-24a24 24 0 0 1-24 24h-.5a82 82 0 0 0 .5-8.9V80h24Z"/>
 <text x="212.2" y="380" font-size="11"><tspan fill="#7d8590">longest streak</tspan> <tspan fill="#f2cc60" font-weight="700">7d</tspan></text>
